@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set title = "Home" %}
+{% set active = "home" %}
+
+{% block content %}
+<div class="section-title">
+  <h2>Home</h2>
+</div>
+
+<div class="infoBox">
+  <p class="muted" style="margin:0;">
+    Use Register to create donor/requester accounts, Login for demo roles, and Admin page for admin controls.
+  </p>
+</div>
+
+<div style="height:14px;"></div>
+
+<div class="row2">
+  <div class="card" style="background: rgba(239,68,68,0.08); box-shadow:none;">
+    <div class="section-title"><h2>Donor</h2></div>
+    <p class="muted">Update donor profile and availability.</p>
+    <a class="btn primary" href="/login?role=donor">Login as Donor</a>
+  </div>
+
+  <div class="card" style="background: rgba(34,197,94,0.08); box-shadow:none;">
+    <div class="section-title"><h2>Requester</h2></div>
+    <p class="muted">Create and track blood requests.</p>
+    <a class="btn good" href="/login?role=requester">Login as Requester</a>
+  </div>
+</div>
+
+<div style="height:10px;"></div>
+<div class="row2">
+  <div class="card" style="background: rgba(59,130,246,0.10); box-shadow:none;">
+    <div class="section-title"><h2>New Registration</h2></div>
+    <p class="muted">Donor and hospital/requester self-registration.</p>
+    <a class="btn" href="/register">Open Registration</a>
+  </div>
+
+  <div class="card" style="background: rgba(245,158,11,0.10); box-shadow:none;">
+    <div class="section-title"><h2>Admin Access</h2></div>
+    <p class="muted">Login with admin account and open admin panel.</p>
+    <a class="btn warn" href="/login?role=admin">Login as Admin</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  BloodApp.refreshNav();
+</script>
+{% endblock %}

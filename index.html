@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Blood Donation Management System</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121b2f;
+      --card2:#0f172a;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --primary:#ef4444;
+      --primary2:#dc2626;
+      --accent:#22c55e;
+      --warn:#f59e0b;
+      --line:rgba(255,255,255,0.08);
+      --shadow:0 20px 50px rgba(0,0,0,0.35);
+      --radius:16px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(239,68,68,0.20), transparent 60%),
+                  radial-gradient(1000px 500px at 80% 30%, rgba(34,197,94,0.14), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+    button{ cursor:pointer; }
+    .container{
+      width:min(1200px, 92%);
+      margin:0 auto;
+      padding:20px 0 60px;
+    }
+
+    /* Topbar */
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,0.65);
+      border-bottom:1px solid var(--line);
+    }
+
+    .topbar-inner{
+      width:min(1200px, 92%);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:0.3px;
+    }
+
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), #fb7185);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 25px rgba(239,68,68,0.35);
+      font-weight:900;
+    }
+
+    .brand small{
+      display:block;
+      font-weight:600;
+      color:var(--muted);
+      letter-spacing:0;
+      margin-top:2px;
+    }
+
+    .nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color:var(--text);
+      font-weight:600;
+      font-size:14px;
+      transition:0.15s ease;
+    }
+
+    .pill:hover{
+      transform: translateY(-1px);
+      border-color: rgba(239,68,68,0.5);
+      background: rgba(239,68,68,0.08);
+    }
+
+    .pill.primary{
+      border-color: rgba(239,68,68,0.55);
+      background: rgba(239,68,68,0.12);
+    }
+
+    .pill.hidden{ display:none; }
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(18,27,47,0.95), rgba(15,23,42,0.85));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .section-title h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:0.2px;
+    }
+
+    .muted{ color:var(--muted); font-size:13px; }
+
+    .hero{
+      padding:26px 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(255,255,255,0.02));
+      border:1px solid rgba(239,68,68,0.25);
+      margin-bottom:16px;
+    }
+
+    .hero h1{
+      margin:0 0 8px 0;
+      font-size:24px;
+      line-height:1.15;
+    }
+    .hero p{ margin:0; color:var(--muted); }
+
+    /* Form */
+    .form{
+      display:grid;
+      gap:10px;
+    }
+
+    label{
+      font-size:13px;
+      color: var(--muted);
+      display:block;
+      margin-bottom:6px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,0.20);
+      color: var(--text);
+      outline:none;
+    }
+
+    textarea{ min-height: 90px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(239,68,68,0.55);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
+    }
+
+    .row2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media(max-width:560px){
+      .row2{ grid-template-columns:1fr; }
+    }
+
+    .btn{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.06);
+      color:var(--text);
+      font-weight:700;
+      transition:0.15s ease;
+    }
+
+    .btn:hover{ transform: translateY(-1px); }
+
+    .btn.primary{
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      border-color: rgba(239,68,68,0.55);
+    }
+
+    .btn.good{
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border-color: rgba(34,197,94,0.55);
+    }
+
+    .btn.warn{
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: rgba(245,158,11,0.55);
+    }
+
+    .btn.danger{
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      border-color: rgba(239,68,68,0.55);
+    }
+
+    .btn.small{ padding:7px 10px; border-radius:10px; font-size:13px; font-weight:700; }
+    .btn.full{ width:100%; }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .tab{
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      font-weight:700;
+      font-size:13px;
+      color:var(--text);
+      transition:0.15s;
+    }
+    .tab.active{
+      border-color: rgba(239,68,68,0.6);
+      background: rgba(239,68,68,0.10);
+    }
+
+    .hidden{ display:none !important; }
+
+    /* Table */
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    th, td{
+      text-align:left;
+      padding:12px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size:14px;
+    }
+
+    th{
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-weight:800;
+      font-size:12px;
+      text-transform: uppercase;
+      letter-spacing:0.7px;
+    }
+
+    tr:hover td{
+      background: rgba(255,255,255,0.02);
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .badge.good{ border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.12); }
+    .badge.warn{ border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+    .badge.bad{ border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); }
+
+    .toast{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: min(360px, 90vw);
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.95);
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      display:none;
+      z-index:999;
+    }
+    .toast.show{ display:block; }
+    .toast strong{ display:block; margin-bottom:3px; }
+    .toast p{ margin:0; color: var(--muted); font-size:13px; }
+
+    .footer{
+      margin-top:22px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+
+    .infoBox{
+      background: rgba(255,255,255,0.02);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    code.inline{
+      font-size:12px;
+      padding:2px 8px;
+      border-radius:999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('home')" style="cursor:pointer;">
+        <div class="logo">🩸</div>
+        <div>
+          Online Blood Donation System
+          <small>Save Lives Today</small>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a class="pill" href="#" onclick="navigate('home')">Home</a>
+        <a class="pill" href="#" onclick="navigate('search')">Search</a>
+
+        <a class="pill hidden" id="navDashboard" href="#" onclick="goToDashboard()">Dashboard</a>
+
+        <a class="pill primary" id="navLogin" href="#" onclick="navigate('login')">Login</a>
+        <a class="pill hidden" id="navLogout" href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Donate Blood. Save Lives. </h1>
+      <p>Simple college project frontend with hardcoded login → dashboard redirect.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- LEFT PANEL -->
+      <div class="card">
+        <div class="section-title">
+          <h2>Session</h2>
+          <span class="badge" id="sessionBadge">Guest</span>
+        </div>
+
+        <div class="infoBox">
+          <div class="muted">
+            <b>Hardcoded Logins:</b><br><br>
+
+            Donor: <code class="inline">donor@demo.com</code> / <code class="inline">donor123</code><br>
+            Requester: <code class="inline">requester@demo.com</code> / <code class="inline">req123</code><br>
+            Admin: <code class="inline">admin@demo.com</code> / <code class="inline">admin123</code>
+          </div>
+        </div>
+
+        <div style="height:12px;"></div>
+
+        <div class="form">
+          <button class="btn full primary" onclick="navigate('login')"> Login</button>
+          <button class="btn full" onclick="navigate('search')"> Search Blood</button>
+          <button class="btn full good" onclick="goToDashboard()"> Dashboard</button>
+        </div>
+      </div>
+
+      <!-- RIGHT MAIN -->
+      <div class="card">
+
+        <!-- TOP TABS -->
+        <div class="tabs">
+          <button class="tab active" id="tab-home" onclick="navigate('home')">Home</button>
+          <button class="tab" id="tab-login" onclick="navigate('login')">Login</button>
+          <button class="tab" id="tab-search" onclick="navigate('search')">Search</button>
+          <button class="tab" id="tab-dashboard" onclick="goToDashboard()">Dashboard</button>
+        </div>
+
+        <!-- HOME VIEW -->
+        <div id="view-home">
+          <div class="section-title">
+            <h2>Home</h2>
+           
+          </div>
+
+          <div class="infoBox">
+            <p class="muted" style="margin:0;">
+              Click <b>Login</b> → choose role login → redirected to the dashboard.
+            </p>
+          </div>
+
+          <div style="height:14px;"></div>
+
+          <div class="row2">
+            <div class="card" style="background: rgba(239,68,68,0.08); box-shadow:none;">
+              <div class="section-title"><h2>Donor</h2></div>
+              <p class="muted">Fill donor details, update availability, view notifications.</p>
+              <button class="btn primary" onclick="navigate('login')">Login as Donor</button>
+            </div>
+
+            <div class="card" style="background: rgba(34,197,94,0.08); box-shadow:none;">
+              <div class="section-title"><h2>Requester</h2></div>
+              <p class="muted">Search blood group, submit request, track status.</p>
+              <button class="btn good" onclick="navigate('login')">Login as Requester</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGIN VIEW (Separate Page-like View) -->
+        <div id="view-login" class="hidden">
+          <div class="section-title">
+            <h2>Login</h2>
+            <span class="muted">Hardcoded credentials for demo</span>
+          </div>
+
+          <div class="card" style="background: rgba(255,255,255,0.02); box-shadow:none;">
+            <form class="form" onsubmit="handleLogin(event)">
+              <div>
+                <label>Email</label>
+                <input id="loginEmail" type="email" placeholder="donor@demo.com" required />
+              </div>
+
+              <div>
+                <label>Password</label>
+                <input id="loginPassword" type="password" placeholder="donor123" required />
+              </div>
+
+              <button class="btn primary full">Login</button>
+            </form>
+
+            <div style="height:12px;"></div>
+
+            <div class="infoBox">
+              <div class="muted">
+                <b>Demo accounts:</b>
+                <ul style="margin:10px 0 0 18px; padding:0;">
+                  <li>Donor → donor@demo.com / donor123</li>
+                  <li>Requester → requester@demo.com / req123</li>
+                  <li>Admin → admin@demo.com / admin123</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEARCH VIEW -->
+        <div id="view-search" class="hidden">
+          <div class="section-title">
+            <h2>Search Blood Donors</h2>
+            <span class="muted"></span>
+          </div>
+
+          <form class="form" onsubmit="handleSearch(event)">
+            <div class="row2">
+              <div>
+                <label>Blood Group</label>
+                <select id="searchBloodGroup" required>
+                  <option value="">Select</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                  <option>O+</option><option>O-</option>
+                </select>
+              </div>
+
+              <div>
+                <label>City</label>
+                <input id="searchCity" type="text" placeholder="e.g., Kannur" required />
+              </div>
+            </div>
+
+            <button class="btn primary">Search</button>
+          </form>
+
+          <div style="height:14px;"></div>
+
+          <div class="section-title">
+            <h2>Results</h2>
+            <span class="muted" id="searchCount">0 donors</span>
+          </div>
+
+          <div style="overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Donor</th>
+                  <th>Blood Group</th>
+                  <th>City</th>
+                  <th>Availability</th>
+                </tr>
+              </thead>
+              <tbody id="searchResults">
+                <tr>
+                  <td colspan="4" class="muted">Search to see results...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DASHBOARD VIEW (Role-based inside one view) -->
+        <div id="view-dashboard" class="hidden">
+          <div class="section-title">
+            <h2>Dashboard</h2>
+            <span class="muted" id="dashboardRoleText">Not logged in</span>
+          </div>
+
+          <!-- DONOR DASH -->
+          <div id="dash-donor" class="hidden">
+            <div class="card" style="background: rgba(239,68,68,0.08); box-shadow:none;">
+              <div class="section-title"><h2>Donor Dashboard</h2></div>
+              <p class="muted">Update your donor details + availability</p>
+            </div>
+
+            <div style="height:12px;"></div>
+
+            <form class="form" onsubmit="handleSaveDonor(event)">
+              <div class="row2">
+                <div>
+                  <label>Blood Group</label>
+                  <select id="donorBG" required>
+                    <option value="">Select</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
+                  </select>
+                </div>
+                <div>
+                  <label>City</label>
+                  <input id="donorCity" type="text" placeholder="e.g., Kochi" required />
+                </div>
+              </div>
+
+              <div class="row2">
+                <div>
+                  <label>Age</label>
+                  <input id="donorAge" type="number" min="18" max="65" placeholder="18 - 65" required />
+                </div>
+                <div>
+                  <label>Availability</label>
+                  <select id="donorAvailable" required>
+                    <option value="1">Available</option>
+                    <option value="0">Not Available</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn good">Save Donor Details</button>
+            </form>
+          </div>
+
+          <!-- REQUESTER DASH -->
+          <div id="dash-requester" class="hidden">
+            <div class="card" style="background: rgba(34,197,94,0.08); box-shadow:none;">
+              <div class="section-title"><h2>Requester Dashboard</h2></div>
+              <p class="muted">Create blood request (demo)</p>
+            </div>
+
+            <div style="height:12px;"></div>
+
+            <form class="form" onsubmit="handleCreateRequest(event)">
+              <div class="row2">
+                <div>
+                  <label>Blood Group</label>
+                  <select id="reqBG" required>
+                    <option value="">Select</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
+                  </select>
+                </div>
+                <div>
+                  <label>City</label>
+                  <input id="reqCity" type="text" placeholder="e.g., Kannur" required />
+                </div>
+              </div>
+
+              <div class="row2">
+                <div>
+                  <label>Units Needed</label>
+                  <input id="reqUnits" type="number" min="1" max="10" value="1" required />
+                </div>
+                <div>
+                  <label>Reason</label>
+                  <input id="reqReason" type="text" placeholder="Emergency / surgery" />
+                </div>
+              </div>
+
+              <button class="btn primary">Submit Request</button>
+            </form>
+
+            <div style="height:14px;"></div>
+
+            <div class="section-title">
+              <h2>My Requests</h2>
+              <span class="muted">Mock history</span>
+            </div>
+
+            <div style="overflow:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Blood Group</th>
+                    <th>City</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="myRequests">
+                  <tr>
+                    <td colspan="5" class="muted">No requests yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN DASH -->
+          <div id="dash-admin" class="hidden">
+            <div class="card" style="background: rgba(245,158,11,0.12); box-shadow:none;">
+              <div class="section-title"><h2>Admin Dashboard</h2></div>
+              <p class="muted">Approve / Reject requests (demo)</p>
+            </div>
+
+            <div style="height:12px;"></div>
+
+            <div class="section-title">
+              <h2>All Requests</h2>
+              <button class="btn small warn" onclick="loadAllRequests()">Refresh</button>
+            </div>
+
+            <div style="overflow:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Requester</th>
+                    <th>Blood Group</th>
+                    <th>City</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRequests">
+                  <tr>
+                    <td colspan="7" class="muted">No data loaded. Click refresh.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Not logged in -->
+          <div id="dash-guest" class="hidden">
+            <div class="infoBox">
+              <p class="muted" style="margin:0;">
+                You are not logged in. Click <b>Login</b> to access dashboard.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <strong id="toastTitle">Title</strong>
+    <p id="toastMsg">Message</p>
+  </div>
+
+<script>
+  // -----------------------------
+  // HARD CODED CREDS
+  // -----------------------------
+  const USERS = [
+    { email: "donor@demo.com", password: "donor123", role: "donor", name:"Demo Donor" },
+    { email: "requester@demo.com", password: "req123", role: "requester", name:"Demo Requester" },
+    { email: "admin@demo.com", password: "admin123", role: "admin", name:"Admin" }
+  ];
+
+  // -----------------------------
+  // MOCK DATA
+  // -----------------------------
+  let mockDB = {
+    donors: [
+      { id: 1, name: "Rahul", blood_group: "A+", city: "Kannur", available: true },
+      { id: 2, name: "Anjali", blood_group: "O+", city: "Kochi", available: true },
+      { id: 3, name: "Midhun", blood_group: "B-", city: "Calicut", available: false },
+      { id: 4, name: "Sneha", blood_group: "AB+", city: "Kannur", available: true }
+    ],
+    requests: [
+      { id: 101, requester: "requester@demo.com", requester_id: 2, bg: "A+", city: "Kannur", units: 2, status: "pending" }
+    ]
+  };
+
+  // -----------------------------
+  // UTIL
+  // -----------------------------
+  function getSession(){
+    try{
+      return JSON.parse(localStorage.getItem("session")) || null;
+    }catch{
+      return null;
+    }
+  }
+
+  function setSession(session){
+    localStorage.setItem("session", JSON.stringify(session));
+  }
+
+  function clearSession(){
+    localStorage.removeItem("session");
+  }
+
+  function toast(title, msg){
+    const t = document.getElementById("toast");
+    document.getElementById("toastTitle").textContent = title;
+    document.getElementById("toastMsg").textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2500);
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  function setActiveTab(name){
+    const tabs = ["home","login","search","dashboard"];
+    tabs.forEach(t => document.getElementById("tab-" + t).classList.remove("active"));
+    document.getElementById("tab-" + name).classList.add("active");
+  }
+
+  function showView(name){
+    const views = ["home","login","search","dashboard"];
+    views.forEach(v => document.getElementById("view-" + v).classList.add("hidden"));
+    document.getElementById("view-" + name).classList.remove("hidden");
+  }
+
+  function updateNav(){
+    const session = getSession();
+    const badge = document.getElementById("sessionBadge");
+    const navLogin = document.getElementById("navLogin");
+    const navLogout = document.getElementById("navLogout");
+    const navDashboard = document.getElementById("navDashboard");
+
+    if(!session){
+      badge.textContent = "Guest";
+      navLogin.classList.remove("hidden");
+      navLogout.classList.add("hidden");
+      navDashboard.classList.add("hidden");
+      return;
+    }
+
+    badge.textContent = session.role.toUpperCase();
+    navLogin.classList.add("hidden");
+    navLogout.classList.remove("hidden");
+    navDashboard.classList.remove("hidden");
+  }
+
+  function navigate(view){
+    showView(view);
+    setActiveTab(view);
+  }
+
+  function goToDashboard(){
+    const session = getSession();
+    navigate("dashboard");
+    renderDashboard(session);
+  }
+
+  function renderDashboard(session){
+    const roleText = document.getElementById("dashboardRoleText");
+
+    const donorDash = document.getElementById("dash-donor");
+    const requesterDash = document.getElementById("dash-requester");
+    const adminDash = document.getElementById("dash-admin");
+    const guestDash = document.getElementById("dash-guest");
+
+    donorDash.classList.add("hidden");
+    requesterDash.classList.add("hidden");
+    adminDash.classList.add("hidden");
+    guestDash.classList.add("hidden");
+
+    if(!session){
+      roleText.textContent = "Guest (not logged in)";
+      guestDash.classList.remove("hidden");
+      return;
+    }
+
+    roleText.textContent = `${session.role.toUpperCase()} • ${session.email}`;
+
+    if(session.role === "donor"){
+      donorDash.classList.remove("hidden");
+    } else if(session.role === "requester"){
+      requesterDash.classList.remove("hidden");
+      loadMyRequests();
+    } else if(session.role === "admin"){
+      adminDash.classList.remove("hidden");
+      loadAllRequests();
+    }
+  }
+
+  // -----------------------------
+  // LOGIN HANDLER (Hardcoded)
+  // -----------------------------
+  function handleLogin(e){
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value.trim();
+
+    const found = USERS.find(u => u.email === email && u.password === password);
+
+    if(!found){
+      toast("Login failed", "Invalid email or password.");
+      return;
+    }
+
+    // create simple session object
+    const session = {
+      id: found.role === "donor" ? 1 : found.role === "requester" ? 2 : 999,
+      name: found.name,
+      email: found.email,
+      role: found.role
+    };
+
+    setSession(session);
+    updateNav();
+    toast("Login success", `Welcome ${found.role.toUpperCase()}`);
+    goToDashboard();
+  }
+
+  function logout(){
+    clearSession();
+    updateNav();
+    toast("Logged out", "Session cleared.");
+    navigate("home");
+  }
+
+  // -----------------------------
+  // SEARCH DONORS
+  // -----------------------------
+  function handleSearch(e){
+    e.preventDefault();
+    const bg = document.getElementById("searchBloodGroup").value;
+    const city = document.getElementById("searchCity").value.trim().toLowerCase();
+
+    const results = mockDB.donors.filter(d =>
+      d.blood_group === bg &&
+      d.city.toLowerCase().includes(city)
+    );
+
+    renderSearchResults(results);
+  }
+
+  function renderSearchResults(donors){
+    const tbody = document.getElementById("searchResults");
+    document.getElementById("searchCount").textContent = `${donors.length} donors`;
+
+    if(donors.length === 0){
+      tbody.innerHTML = `<tr><td colspan="4" class="muted">No donors found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = donors.map(d => `
+      <tr>
+        <td><b>${escapeHtml(d.name)}</b></td>
+        <td>${escapeHtml(d.blood_group)}</td>
+        <td>${escapeHtml(d.city)}</td>
+        <td>
+          ${d.available
+            ? `<span class="badge good">Available</span>`
+            : `<span class="badge bad">Not Available</span>`
+          }
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  // -----------------------------
+  // DONOR SAVE (Mock)
+  // -----------------------------
+  function handleSaveDonor(e){
+    e.preventDefault();
+
+    const age = parseInt(document.getElementById("donorAge").value, 10);
+    if(age < 18 || age > 65){
+      toast("Validation error", "Age must be between 18 and 65.");
+      return;
+    }
+
+    toast("Saved", "Donor details saved (mock).");
+  }
+
+  // -----------------------------
+  // REQUESTER CREATE REQUEST (Mock)
+  // -----------------------------
+  function handleCreateRequest(e){
+    e.preventDefault();
+
+    const session = getSession();
+    if(!session || session.role !== "requester"){
+      toast("Access denied", "Only requester can create requests.");
+      return;
+    }
+
+    const bg = document.getElementById("reqBG").value;
+    const city = document.getElementById("reqCity").value.trim();
+    const units = parseInt(document.getElementById("reqUnits").value, 10);
+    const reason = document.getElementById("reqReason").value.trim();
+
+    const newId = Math.floor(200 + Math.random() * 800);
+    mockDB.requests.unshift({
+      id: newId,
+      requester: session.email,
+      requester_id: session.id,
+      bg, city, units,
+      status: "pending",
+      reason: reason || null
+    });
+
+    toast("Request created", `Request ID: ${newId}`);
+    loadMyRequests();
+  }
+
+  function loadMyRequests(){
+    const session = getSession();
+    const tbody = document.getElementById("myRequests");
+    if(!session || session.role !== "requester"){
+      tbody.innerHTML = `<tr><td colspan="5" class="muted">Login as requester to view requests.</td></tr>`;
+      return;
+    }
+
+    const list = mockDB.requests.filter(r => r.requester_id === session.id);
+
+    if(list.length === 0){
+      tbody.innerHTML = `<tr><td colspan="5" class="muted">No requests yet.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map(r => `
+      <tr>
+        <td><b>${r.id}</b></td>
+        <td>${escapeHtml(r.bg)}</td>
+        <td>${escapeHtml(r.city)}</td>
+        <td>${r.units}</td>
+        <td>${statusBadge(r.status)}</td>
+      </tr>
+    `).join("");
+  }
+
+  // -----------------------------
+  // ADMIN REQUESTS (Mock)
+  // -----------------------------
+  function loadAllRequests(){
+    const tbody = document.getElementById("adminRequests");
+    const list = mockDB.requests;
+
+    if(list.length === 0){
+      tbody.innerHTML = `<tr><td colspan="7" class="muted">No requests found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map(r => `
+      <tr>
+        <td><b>${r.id}</b></td>
+        <td>${escapeHtml(r.requester)}</td>
+        <td>${escapeHtml(r.bg)}</td>
+        <td>${escapeHtml(r.city)}</td>
+        <td>${r.units}</td>
+        <td>${statusBadge(r.status)}</td>
+        <td style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn small good" onclick="updateReqStatus(${r.id}, 'approved')">Approve</button>
+          <button class="btn small danger" onclick="updateReqStatus(${r.id}, 'rejected')">Reject</button>
+          <button class="btn small warn" onclick="updateReqStatus(${r.id}, 'completed')">Complete</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function updateReqStatus(id, status){
+    const req = mockDB.requests.find(r => r.id === id);
+    if(!req){
+      toast("Error", "Request not found.");
+      return;
+    }
+    req.status = status;
+    toast("Updated", `Request #${id} set to ${status}`);
+    loadAllRequests();
+    loadMyRequests();
+  }
+
+  function statusBadge(status){
+    const s = (status || "").toLowerCase();
+    if(s === "approved") return `<span class="badge good"> Approved</span>`;
+    if(s === "rejected") return `<span class="badge bad"> Rejected</span>`;
+    if(s === "completed") return `<span class="badge good"> Completed</span>`;
+    return `<span class="badge warn"> Pending</span>`;
+  }
+
+  // -----------------------------
+  // INIT
+  // -----------------------------
+  updateNav();
+  navigate("home"); // ✅ OPEN ALWAYS ON HOME
+</script>
+
+</body>
+</html>

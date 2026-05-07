@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set title = "Login" %}
+{% set active = "login" %}
+
+{% block content %}
+<div class="section-title">
+  <h2>Login</h2>
+  <span class="muted" id="loginRoleHint">Secure access</span>
+</div>
+<p class="page-note" id="loginRoleNote">Login first, then open Dashboard for role-based actions.</p>
+
+<div class="card panel-soft">
+  <form class="form" id="loginForm">
+    <div>
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email" required />
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password" required />
+    </div>
+
+    <button class="btn primary full" id="loginBtn" type="submit">Login</button>
+    <a class="btn full center" href="/register">Create New Account</a>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% set title = "Admin" %}
+{% set active = "admin" %}
+
+{% block content %}
+<div class="section-title">
+  <h2>Admin Panel</h2>
+  <span class="muted" id="adminRoleText">Admin login required</span>
+</div>
+<p class="page-note">Manage requests, donor records, blood inventory, and reports.</p>
+
+<div id="adminWrap" class="hidden">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-title">Total Requests</div>
+      <div class="stat-value" id="statTotalReq">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Pending Requests</div>
+      <div class="stat-value" id="statPendingReq">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Available Donors</div>
+      <div class="stat-value" id="statAvailableDonors">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Inventory Units</div>
+      <div class="stat-value" id="statInventoryUnits">0</div>
+    </div>
+  </div>
+
+  <div style="height:12px;"></div>
+
+  <div class="section-title">
+    <h2>Admin Sections</h2>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+    <button class="pill primary" id="tabBtnRequests" type="button">Blood Requests</button>
+    <button class="pill" id="tabBtnInventory" type="button">Blood Inventory</button>
+    <button class="pill" id="tabBtnDonors" type="button">Donor Directory</button>
+  </div>
+
+  <div id="tabPanelRequests">
+    <div class="section-title">
+      <h2>Search By Blood Group</h2>
+    </div>
+    <div class="row2" style="margin-bottom:12px;">
+      <div>
+        <label>Blood Group Filter</label>
+        <select id="adminFilterBG">
+          <option value="">All Blood Groups</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end;">
+        <button class="btn" id="clearAdminFilter" type="button">Clear Filter</button>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Blood Requests</h2>
+      <button class="btn small warn" id="refreshAdmin">Refresh</button>
+    </div>
+    <div style="overflow:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Hospital</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>Units</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminRequests">
+          <tr><td colspan="7" class="empty-row">No requests found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tabPanelInventory" class="hidden">
+    <div class="section-title">
+      <h2>Blood Inventory</h2>
+    </div>
+    <form class="form" id="inventoryForm">
+      <div class="row2">
+        <div>
+          <label>Blood Group</label>
+          <select id="invBG" required>
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div>
+          <label>Quantity (units)</label>
+          <input id="invQty" type="number" min="0" required />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Status</label>
+          <select id="invStatus" required>
+            <option value="available">Available</option>
+            <option value="critical">Critical</option>
+            <option value="out_of_stock">Out Of Stock</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn good" type="submit" id="invBtn">Save Inventory</button>
+        </div>
+      </div>
+    </form>
+
+    <div style="overflow:auto; margin-top:10px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Quantity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="adminInventory">
+          <tr><td colspan="3" class="empty-row">No inventory rows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tabPanelDonors" class="hidden">
+    <div class="section-title">
+      <h2>Donor Directory</h2>
+    </div>
+    <div style="overflow:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Availability</th>
+          </tr>
+        </thead>
+        <tbody id="adminDonors">
+          <tr><td colspan="6" class="empty-row">No donor data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="height:14px;"></div>
+  <div class="section-title">
+    <h2>Quick Report</h2>
+  </div>
+  <div class="infoBox" id="adminReport">Report not loaded.</div>
+</div>
+
+<div id="adminBlocked" class="infoBox hidden">
+  <p class="muted" style="margin:0 0 10px 0;">Only admin can access this page. Please login with admin credentials.</p>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <a class="btn primary" href="/login">Go to Login</a>
+    <a class="btn" href="/dashboard">Open Dashboard</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

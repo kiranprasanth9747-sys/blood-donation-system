@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set title = "Search" %}
+{% set active = "search" %}
+
+{% block content %}
+<div class="section-title">
+  <h2>Search Blood Donors</h2>
+</div>
+<p class="page-note">Search is public and shows currently available donors. Contact details are shown after requester login.</p>
+
+<form class="form" id="searchForm">
+  <div class="row2">
+    <div>
+      <label>Blood Group</label>
+      <select id="searchBloodGroup" required>
+        <option value="">Select</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+        <option>O+</option><option>O-</option>
+      </select>
+    </div>
+
+    <div>
+      <label>City</label>
+      <input id="searchCity" type="text" placeholder="e.g., Kannur" required />
+    </div>
+  </div>
+
+  <button class="btn primary" type="submit">Search</button>
+</form>
+
+<div style="height:14px;"></div>
+
+<div class="section-title">
+  <h2>Results</h2>
+  <span class="muted" id="searchCount">0 donors</span>
+</div>
+
+<div style="overflow:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Donor</th>
+        <th>Blood Group</th>
+        <th>City</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Availability</th>
+      </tr>
+    </thead>
+    <tbody id="searchResults">
+      <tr>
+        <td colspan="6" class="empty-row">Search to see results...</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+{% endblock %}

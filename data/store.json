@@ -1,0 +1,215 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Demo Donor",
+      "email": "donor@demo.com",
+      "password": "donor123",
+      "role": "donor"
+    },
+    {
+      "id": 2,
+      "name": "Demo Requester",
+      "email": "requester@demo.com",
+      "password": "req123",
+      "role": "requester"
+    },
+    {
+      "id": 999,
+      "name": "Admin",
+      "email": "admin@demo.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": 1000,
+      "name": "VIshnu",
+      "email": "vishnupradeep140@gmail.com",
+      "password": "qwertyuiop",
+      "role": "donor"
+    },
+    {
+      "id": 1001,
+      "name": "ABC",
+      "email": "vishnupradeep@gmail.com",
+      "password": "qwertyuiop",
+      "role": "requester"
+    },
+    {
+      "id": 1002,
+      "name": "Shruthy Pradeep",
+      "email": "shruthy29@gmail.com",
+      "password": "shruthy29",
+      "role": "requester"
+    }
+  ],
+  "donors": [
+    {
+      "id": 1,
+      "name": "Rahul",
+      "phone": "",
+      "email": "rahul.donor@example.com",
+      "blood_group": "A+",
+      "city": "Kannur",
+      "age": 25,
+      "available": true,
+      "address": "",
+      "last_donation_date": null
+    },
+    {
+      "id": 10,
+      "name": "Anjali",
+      "phone": "",
+      "email": "anjali.donor@example.com",
+      "blood_group": "O+",
+      "city": "Kochi",
+      "age": 28,
+      "available": true,
+      "address": "",
+      "last_donation_date": null
+    },
+    {
+      "id": 11,
+      "name": "Midhun",
+      "phone": "",
+      "email": "midhun.donor@example.com",
+      "blood_group": "B-",
+      "city": "Calicut",
+      "age": 32,
+      "available": false,
+      "address": "",
+      "last_donation_date": null
+    },
+    {
+      "id": 12,
+      "name": "Sneha",
+      "phone": "",
+      "email": "sneha.donor@example.com",
+      "blood_group": "AB+",
+      "city": "Kannur",
+      "age": 24,
+      "available": true,
+      "address": "",
+      "last_donation_date": null
+    },
+    {
+      "id": 1000,
+      "name": "VIshnu",
+      "phone": "",
+      "email": "vishnupradeep140@gmail.com",
+      "blood_group": "B-",
+      "city": "Bangalore",
+      "age": 22,
+      "available": true,
+      "address": "2.1st cross, Balaji Layout, Hormavu",
+      "last_donation_date": null
+    }
+  ],
+  "requests": [
+    {
+      "id": 104,
+      "requester": "vishnupradeep@gmail.com",
+      "requester_id": 1001,
+      "hospital_name": "ABC",
+      "bg": "A-",
+      "city": "Bangalore",
+      "units": 1,
+      "status": "approved",
+      "reason": null,
+      "request_date": "2026-03-08",
+      "matched_donor_ids": [],
+      "created_at": "2026-03-08T11:45:06Z",
+      "updated_at": "2026-03-08T11:45:36Z"
+    },
+    {
+      "id": 103,
+      "requester": "vishnupradeep@gmail.com",
+      "requester_id": 1001,
+      "hospital_name": "ABC",
+      "bg": "A-",
+      "city": "Bangalore",
+      "units": 1,
+      "status": "approved",
+      "reason": null,
+      "request_date": "2026-03-08",
+      "matched_donor_ids": [],
+      "created_at": "2026-03-08T11:41:14Z",
+      "updated_at": "2026-03-08T11:45:37Z"
+    },
+    {
+      "id": 102,
+      "requester": "vishnupradeep@gmail.com",
+      "requester_id": 1001,
+      "hospital_name": "ABC",
+      "bg": "B-",
+      "city": "Bangalore",
+      "units": 1,
+      "status": "approved",
+      "reason": null,
+      "request_date": "2026-03-08",
+      "matched_donor_ids": [
+        1000
+      ],
+      "created_at": "2026-03-08T11:25:23Z",
+      "updated_at": "2026-03-08T11:45:38Z"
+    },
+    {
+      "id": 101,
+      "requester": "requester@demo.com",
+      "requester_id": 2,
+      "bg": "A+",
+      "city": "Kannur",
+      "units": 2,
+      "status": "completed",
+      "reason": "Emergency",
+      "matched_donor_ids": [
+        1
+      ],
+      "created_at": "2026-03-01T10:00:00Z",
+      "hospital_name": "Demo Requester",
+      "request_date": "2026-03-01",
+      "updated_at": "2026-03-08T11:14:10Z"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": 1001,
+      "name": "ABC",
+      "email": "vishnupradeep@gmail.com",
+      "phone": "",
+      "city": "Bangalore",
+      "address": "2.1st cross, Balaji Layout, Hormavu"
+    },
+    {
+      "id": 1002,
+      "name": "Shruthy Pradeep",
+      "email": "shruthy29@gmail.com",
+      "phone": "9535137313",
+      "city": "Udupi",
+      "address": ""
+    }
+  ],
+  "inventory": [
+    {
+      "id": 1,
+      "blood_group": "B-",
+      "quantity": 4,
+      "status": "available"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "donor_id": 1000,
+      "request_id": 102,
+      "type": "request_approved",
+      "title": "New Approved Blood Request",
+      "message": "Request #102 for B- in Bangalore (1 unit(s)) was approved. Contact requester: ABC | 08943751424.",
+      "requester_name": "ABC",
+      "requester_phone": "08943751424",
+      "requester_email": "vishnupradeep@gmail.com",
+      "read": false,
+      "created_at": "2026-03-08T11:45:38Z"
+    }
+  ]
+}

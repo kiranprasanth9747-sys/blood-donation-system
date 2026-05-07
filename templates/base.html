@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ title }} - Online Blood Donation Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/home">
+        <div class="logo">B+</div>
+        <div>
+          Online Blood Donation System
+          <small>Save Lives Today</small>
+        </div>
+      </a>
+
+      <div class="nav">
+        <a class="pill {% if active == 'home' %}primary{% endif %}" href="/home">Home</a>
+        <a class="pill {% if active == 'search' %}primary{% endif %}" href="/search">Search</a>
+        <a class="pill {% if active == 'register' %}primary{% endif %}" id="navRegister" href="/register">Register</a>
+        <a class="pill {% if active == 'dashboard' %}primary{% endif %} hidden" id="navDashboard" href="/dashboard">Dashboard</a>
+        <a class="pill {% if active == 'admin' %}primary{% endif %} hidden" id="navAdmin" href="/admin">Admin</a>
+        <a class="pill {% if active == 'login' %}primary{% endif %}" id="navLogin" href="/login">Login</a>
+        <a class="pill hidden" id="navLogout" href="#" onclick="logout(event)">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Donate Blood. Save Lives.</h1>
+      <p>Simple multi-page frontend connected to Python backend APIs.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <strong id="toastTitle">Title</strong>
+    <p id="toastMsg">Message</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% set title = "Register" %}
+{% set active = "register" %}
+
+{% block content %}
+<div class="section-title">
+  <h2>Register</h2>
+  <span class="muted">Donor or Hospital/Requester</span>
+</div>
+<p class="page-note">Register once and your data is saved to the JSON database.</p>
+
+<div class="card panel-soft">
+  <form class="form" id="registerForm">
+    <div class="row2">
+      <div>
+        <label>Role</label>
+        <select id="regRole" required>
+          <option value="">Select</option>
+          <option value="donor">Donor</option>
+          <option value="requester">Hospital / Requester</option>
+        </select>
+      </div>
+      <div>
+        <label>Full Name / Hospital Name</label>
+        <input id="regName" type="text" required />
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>Email</label>
+        <input id="regEmail" type="email" required />
+      </div>
+      <div>
+        <label>Password</label>
+        <input id="regPassword" type="password" minlength="6" required />
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>Phone Number</label>
+        <input id="regPhone" type="tel" placeholder="10 digit mobile number" pattern="[0-9]{10}" maxlength="10" minlength="10" required />
+      </div>
+      <div>
+        <label>City</label>
+        <input id="regCity" type="text" />
+      </div>
+    </div>
+
+    <div id="donorFields" class="hidden">
+      <div class="row2">
+        <div>
+          <label>Blood Group</label>
+          <select id="regBloodGroup">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div>
+          <label>Age</label>
+          <input id="regAge" type="number" min="18" max="65" />
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label>Address</label>
+      <textarea id="regAddress" rows="2" placeholder="Optional for requester, useful for donor profile"></textarea>
+    </div>
+
+    <button class="btn primary full" id="registerBtn" type="submit">Create Account</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}
